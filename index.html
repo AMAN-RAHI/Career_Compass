@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Career Compass | Explore • Discover • Dream</title>
+<style>
+:root{--navy:#172b55;--blue:#3478e5;--teal:#239b8e;--purple:#8060cf;--gold:#ffc84a;--ink:#203052;--muted:#61708c;--paper:#fff;--bg:#f3f7ff}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#f2f7ff,#fff8ed);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink)}
+header{background:var(--navy);color:white;padding:18px max(5vw,20px);display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}.logo{font-size:38px}.brand h1{margin:0;font-size:clamp(23px,3vw,34px)}.brand p{margin:2px 0 0;color:#dbe7ff}.tag{border:1px solid #7186b3;border-radius:30px;padding:9px 15px;color:#f4f7ff;font-size:13px}
+main{max-width:1180px;margin:24px auto;padding:0 18px 50px}
+.hero{border-radius:22px;overflow:hidden;position:relative;background:#dceaff;box-shadow:0 12px 35px #1d37601a}
+.hero img{width:100%;display:block;max-height:310px;object-fit:cover;object-position:center 34%}
+.hero-caption{background:#fff;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.hero-caption strong{font-size:20px;color:var(--navy)}.hero-caption span{color:var(--muted);font-size:14px}
+.progress{display:flex;gap:8px;margin:22px 0}.step{flex:1;padding:12px 10px;border-radius:14px;background:#e5ebf5;color:#61708c;text-align:center;font-weight:700;font-size:14px}.step.active{background:#dceaff;color:#175ac0}.step.done{background:#dff5ed;color:#16745e}
+.panel{background:white;border:1px solid #e3eaf5;border-radius:22px;padding:clamp(18px,3vw,30px);box-shadow:0 8px 26px #1d37600d}
+.panel h2{margin:0 0 7px;font-size:25px;color:var(--navy)}.sub{color:var(--muted);margin:0 0 18px;line-height:1.5}
+.name-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:18px}.name-row label{font-weight:700}.name-row input{padding:11px 13px;border:1px solid #ccd7e8;border-radius:11px;font:inherit;max-width:260px}
+.count{font-weight:800;color:var(--blue);background:#edf4ff;border-radius:20px;padding:7px 12px;font-size:13px}
+.options{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.opt{border:1.5px solid #e1e8f3;background:#fbfcff;border-radius:13px;padding:12px 13px;display:flex;gap:10px;align-items:center;cursor:pointer;transition:.15s;min-height:48px}
+.opt:hover{border-color:#8db5f5;transform:translateY(-1px)}.opt.selected{background:#eaf2ff;border-color:#4385ed;color:#174fa4;font-weight:700}
+.opt input{accent-color:#3478e5;width:17px;height:17px;flex:none}.opt span{line-height:1.3}
+.group-title{margin:24px 0 10px;font-weight:800;color:#26776f;font-size:16px}
+.actions{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:24px}
+button{border:0;border-radius:13px;padding:13px 20px;font:700 15px inherit;cursor:pointer}
+.primary{background:var(--gold);color:#382b08;box-shadow:0 4px 0 #e2a72e}.secondary{background:#edf2fa;color:#314364}.primary:hover{filter:brightness(1.03)}button:disabled{opacity:.45;cursor:not-allowed}
+.hint{font-size:13px;color:#6c7890;margin-top:12px}
+.hidden{display:none!important}
+.results-head{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;margin-bottom:18px}
+.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:15px}
+.career{border:1px solid #e2eaf6;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 7px 20px #2030520d}
+.career-top{padding:19px;background:linear-gradient(135deg,#e8f2ff,#f4efff);display:flex;align-items:center;gap:14px}
+.career-icon{font-size:39px;background:white;width:64px;height:64px;border-radius:18px;display:grid;place-items:center;box-shadow:0 3px 10px #253b5b12}
+.career h3{margin:0 0 4px;color:var(--navy);font-size:19px}.career small{color:#61708c;font-weight:700}
+.career-body{padding:16px}.career-body p{margin:0 0 12px;line-height:1.5;font-size:14px}.why{background:#f1f6ff;border-radius:12px;padding:12px;font-size:13px;line-height:1.45}.try{margin-top:11px;font-size:13px;color:#28766c}
+.note{margin-top:20px;background:#fff6d9;border:1px solid #f3df9d;border-radius:15px;padding:16px;line-height:1.5}
+.footer-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+footer{text-align:center;color:#71809b;font-size:12px;padding:24px}
+@media(max-width:620px){header{justify-content:center;text-align:center}.brand{justify-content:center}.hero img{min-height:180px;object-fit:cover}.step{font-size:11px;padding:10px 4px}.panel h2{font-size:21px}}
+@media print{header,.hero,.progress,.actions,.footer-actions,.name-row{display:none!important}body{background:white}.panel{box-shadow:none;border:0}.career{break-inside:avoid}}
+
+.roadmap-btn{margin-top:14px;border:0;border-radius:12px;padding:11px 15px;background:linear-gradient(100deg,#3478e5,#8060cf);color:white;font-weight:800;cursor:pointer;font-size:14px;box-shadow:0 5px 14px #3478e533}
+.roadmap-btn:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.explore-tools{margin-top:24px;padding:20px;border:1px solid #dce5f6;border-radius:20px;background:#f8faff}.explore-tools h3{margin:0 0 8px}.tool-row{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}.tool-btn{border:1px solid #cbd7eb;background:white;color:#24416f;border-radius:11px;padding:10px 13px;font-weight:750;cursor:pointer}.tool-panel{display:none;margin-top:12px;padding:16px;border-radius:14px;background:white;border:1px solid #dce5f6}.tool-panel.open{display:block}.tool-panel input,.tool-panel textarea{width:100%;padding:10px;border:1px solid #cbd7e8;border-radius:9px;margin:5px 0 12px;font:inherit}.tool-panel textarea{min-height:65px}.saved-list{display:flex;gap:8px;flex-wrap:wrap}.saved-chip{background:#eaf1ff;padding:8px 11px;border-radius:20px;font-size:13px}.mission-card{background:#fff8e8;border:1px solid #f1dfb5;padding:13px;border-radius:12px;margin-top:10px}.career-library{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px}.career-library button{text-align:left;border:1px solid #dce5f6;border-radius:10px;background:#fff;padding:10px;cursor:pointer}.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.compare-grid>div{background:#f4f7ff;border-radius:12px;padding:12px}.small-muted{color:#64748b;font-size:13px}
+.modal-backdrop{position:fixed;inset:0;background:#101b35b8;z-index:1000;display:none;align-items:center;justify-content:center;padding:16px}
+.modal-backdrop.open{display:flex}
+.roadmap-modal{background:#f7f9ff;border-radius:22px;width:min(900px,100%);max-height:92vh;overflow:auto;box-shadow:0 24px 70px #07152c66}
+.roadmap-head{background:linear-gradient(120deg,#172b55,#3478e5);color:#fff;padding:22px 24px;position:sticky;top:0;z-index:2}
+.roadmap-head h2{margin:0 42px 5px 0;font-size:clamp(22px,4vw,30px)}
+.roadmap-head p{margin:0;color:#e1eaff;font-size:14px}
+.roadmap-close{position:absolute;right:16px;top:14px;border:0;border-radius:50%;width:38px;height:38px;font-size:23px;cursor:pointer;background:#ffffff24;color:#fff}
+.roadmap-content{padding:20px;display:grid;gap:13px}
+.roadmap-step{border-radius:16px;padding:17px 18px;border:1px solid #dce5f6;background:white;position:relative}
+.roadmap-step .stage{font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#3478e5}
+.roadmap-step h3{margin:5px 0 8px;font-size:19px;color:#172b55}
+.roadmap-step p{margin:5px 0;color:#445574;line-height:1.5}
+.roadmap-step ul{margin:7px 0 0;padding-left:20px;color:#445574;line-height:1.55}
+.roadmap-step.now{border-left:6px solid #239b8e;background:#effaf7}
+.roadmap-step.after10{border-left:6px solid #ffc84a;background:#fffaf0}
+.roadmap-step.after12{border-left:6px solid #8060cf;background:#f7f3ff}
+.roadmap-note{background:#fff3d9;border-radius:13px;padding:13px 15px;color:#694b13;font-size:13px;line-height:1.5}
+@media(max-width:600px){.roadmap-content{padding:12px}.roadmap-head{padding:18px}.roadmap-step{padding:14px}}
+
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">🧭</div><div><h1>Career Compass</h1><p>Explore • Discover • Dream</p></div></div><div class="tag">A Class 8 career explorer</div></header>
+<main>
+<section class="hero"><img src="assets/career-compass-banner.png" alt="Illustration of students exploring different careers"><div class="hero-caption"><strong>Your choices can point towards exciting possibilities!</strong><span>There is no right or wrong answer. Be honest about what feels like you.</span></div></section>
+<div class="progress" id="progress"><div class="step active">1. What you enjoy</div><div class="step">2. Your strengths & skills</div><div class="step">3. What matters to you</div><div class="step">✨ Career ideas</div></div>
+
+<section class="panel" id="step1">
+<div class="name-row"><label for="studentName">Your name (optional)</label><input id="studentName" maxlength="30" placeholder="What should we call you?"></div>
+<h2>🌈 What makes you happy?</h2><p class="sub">Think about the activities you enjoy doing. Choose the same five options you selected in your physical <b>List of Joy</b>.</p>
+<div class="count" id="joyCount">0 of 5 selected</div><div class="options" id="joyOptions"></div>
+<div class="actions"><span></span><button class="primary" onclick="nextStep(1)" id="next1" disabled>Next: My strengths & skills →</button></div><div class="hint">You can select up to 5 options. You can change them before seeing your results.</div>
+</section>
+
+<section class="panel hidden" id="step2">
+<h2>💪 What are you good at?</h2><p class="sub">Choose the five strengths you selected in the first part of your <b>List of Strengths and Skills</b>.</p>
+<div class="group-title">Part A — I am… (Strengths)</div><div class="count" id="strengthCount">0 of 5 strengths selected</div><div class="options" id="strengthOptions"></div>
+<div class="group-title">Part B — I can… (Skills)</div><p class="sub">Now choose the five skills you selected in the second part of the same sheet.</p><div class="count" id="skillCount">0 of 5 skills selected</div><div class="options" id="skillOptions"></div>
+<div class="actions"><button class="secondary" onclick="showStep(1)">← Back</button><button class="primary" onclick="nextStep(2)" id="next2" disabled>Next: My values →</button></div><div class="hint">Choose up to 5 strengths AND up to 5 skills.</div>
+</section>
+
+<section class="panel hidden" id="step3">
+<h2>💛 What matters most to you?</h2><p class="sub">Choose the five values you selected in your physical <b>List of Values</b>. Values are the things you believe are important in life.</p>
+<div class="count" id="valueCount">0 of 5 selected</div><div class="options" id="valueOptions"></div>
+<div class="actions"><button class="secondary" onclick="showStep(2)">← Back</button><button class="primary" onclick="showResults()" id="findBtn" disabled>🧭 Find my career ideas!</button></div><div class="hint">Your answers are used only in this browser session. They are not sent to a server.</div>
+</section>
+
+<section class="panel hidden" id="resultPanel">
+<div class="results-head"><div><h2 id="resultTitle">✨ Your career ideas!</h2><p class="sub">These are starting points to explore — not decisions about your future.</p></div><div class="count">4 ideas picked from your choices</div></div>
+<div class="results" id="results"></div>
+<div class="explore-tools" id="exploreTools" style="display:none"><h3>🌟 Keep exploring!</h3><p class="sub">Save ideas, try a small activity and reflect on what you discover.</p><div class="tool-row"><button class="tool-btn" onclick="toggleTool('wishlistPanel')">⭐ My career wishlist</button><button class="tool-btn" onclick="toggleTool('comparePanel')">⚖️ Compare careers</button><button class="tool-btn" onclick="toggleTool('missionPanel')">🔎 Try a career mission</button><button class="tool-btn" onclick="toggleTool('discoveryPanel')">🌍 Discover more careers</button><button class="tool-btn" onclick="toggleTool('reflectionPanel')">📝 My reflection card</button></div><div class="tool-panel" id="wishlistPanel"><h3>⭐ Careers I want to explore</h3><div class="saved-list" id="savedList"><span class="small-muted">Save a career using the button on its card.</span></div></div><div class="tool-panel" id="comparePanel"><h3>⚖️ Career face-off</h3><p class="small-muted">Save at least two careers to compare them.</p><div id="compareContent"></div></div><div class="tool-panel" id="missionPanel"><h3>🔎 Try it before you decide</h3><p class="small-muted">Choose a career you saved and try a small, no-cost activity.</p><div id="missionContent"></div></div><div class="tool-panel" id="discoveryPanel"><h3>🌍 Beyond the usual careers</h3><p class="small-muted">Explore ideas you may not have heard of yet. These are possibilities, not recommendations.</p><div class="career-library" id="careerLibrary"></div></div><div class="tool-panel" id="reflectionPanel"><h3>📝 My Career Exploration Card</h3><label>One career that surprised me<input id="rSurprised" placeholder="I was surprised by..."></label><label>One career I want to learn more about<input id="rExplore" placeholder="I want to explore..."></label><label>One thing I discovered about myself<input id="rSelf" placeholder="I discovered that..."></label><label>One skill I want to improve<input id="rSkill" placeholder="I want to improve..."></label><label>One step I will take this month<input id="rStep" placeholder="This month, I will..."></label><button class="tool-btn" onclick="printReflection()">🖨️ Print my reflection card</button></div></div>
+<div class="note"><b>🌱 Remember:</b> You are in Class 8. You do not need to decide your whole future today. Explore, ask questions, try new things and keep learning. Your interests can change as you grow!</div>
+<div class="footer-actions"><button class="secondary" onclick="showStep(1)">✏️ Change my answers</button><button class="secondary" onclick="window.print()">🖨️ Print my career ideas</button><button class="primary" onclick="resetAll()">Start again ↻</button></div>
+</section>
+</main>
+<footer>Career Compass • A tool for exploring possibilities, not predicting your future.</footer>
+
+<div class="modal-backdrop" id="roadmapModal" role="dialog" aria-modal="true" aria-labelledby="roadmapTitle">
+ <section class="roadmap-modal">
+  <div class="roadmap-head"><button class="roadmap-close" onclick="closeRoadmap()" aria-label="Close">×</button><h2 id="roadmapTitle">Your career roadmap</h2><p id="roadmapSubtitle">A possible journey — one step at a time.</p></div>
+  <div class="roadmap-content" id="roadmapContent"></div>
+ </section>
+</div>
+
+<script>
+const joy = ["Draw, paint or colour","Sing","Dance","Play music","Play cricket, kabaddi or another sport","Run or cycle","Swim","Cook or help in the kitchen","Help at home","Tell stories","Make people laugh","Read","Write","Watch videos to learn something","Fix things","Build or make things","Take care of animals","Take care of plants","Help my friends","Help younger children","Teach someone something","Make things on a phone or computer","Play games with friends","Be outside in nature","Walk or travel","Learn something new","Solve puzzles","Take photos","Decorate things","Talk with friends","Listen to music","Spend time with family","Think quietly by myself","Organise events or plans"];
+const strengths = ["Kind","Caring","Helpful","Thoughtful","Hardworking","Determined","Focused","Responsible","Brave","Confident","Calm","Patient","Curious","Creative","Imaginative","Open-minded","Honest","Fair","Polite","Respectful","Friendly","Funny","A good listener","A team player"];
+const skills = ["Speak in front of people","Explain clearly","Write well","Tell stories","Solve problems","Work with numbers","Find information","Learn fast","Draw or design","Sing or play music","Dance or act","Make videos or photos","Lead a team","Work in a team","Help others","Calm a fight","Cook","Fix or build things","Use a phone or computer well","Play a sport","Plan my time","Finish what I start","Set goals","Stay calm under pressure"];
+const values = ["Honesty","Respect","Kindness","Fairness","Caring","Helpfulness","Trust","Loyalty","Truth","Courage","Patience","Forgiveness","Hard work","Responsibility","Teamwork","Friendship","Family","Love","Peace","Safety","Health","Learning","Knowledge","Curiosity","Creativity","Joy","Fun","Freedom","Equality","Nature","Hope","Confidence","Self-respect","Gratitude","Sharing","Listening"];
+
+const careers = [
+["Teacher","📚","Help people learn, grow and discover new ideas.","Teaching, explaining and helping younger children interest you.","Try explaining a topic to a friend or younger student.","Teach someone something","Help younger children","Read","Learning","Kindness","Patience","Explain clearly","Speak in front of people","Help others","Write well"],
+["School Counsellor","🫶","Listen to students and help them handle challenges.","Your caring, listening and people skills could be useful here.","Practise listening without interrupting and learn about emotions.","Help my friends","Talk with friends","Think quietly by myself","Caring","Respect","Peace","A good listener","Patient","Calm","Help others","Calm a fight"],
+["Doctor","🩺","Understand health problems and help people feel better.","You show interest in learning, problem-solving and caring for others.","Learn about the human body and basic health science.","Learn something new","Read","Help my friends","Health","Caring","Responsibility","Curious","Focused","Solve problems","Find information","Explain clearly"],
+["Nurse","💙","Care for people, support patients and work with a health team.","Your helpfulness, patience and teamwork may fit this kind of work.","Find out what nurses do in a hospital or health centre.","Help my friends","Help younger children","Learn something new","Caring","Helpfulness","Health","Patient","Responsible","Work in a team","Help others"],
+["Veterinarian","🐾","Care for animals and help keep them healthy.","Your interest in animals and caring nature may connect with this career.","Observe animals respectfully and learn how they are cared for.","Take care of animals","Be outside in nature","Learn something new","Kindness","Caring","Nature","Patient","Thoughtful","Find information","Solve problems"],
+["Wildlife Biologist","🦋","Study animals, plants and ecosystems in the wild.","You enjoy nature, observation and learning how living things work.","Keep a nature observation journal.","Take care of animals","Be outside in nature","Take care of plants","Nature","Curiosity","Knowledge","Curious","Thoughtful","Find information","Write well"],
+["Environmental Scientist","🌍","Study environmental problems and find ways to protect the planet.","Your interest in nature and solving problems can connect to this work.","Notice a local environmental issue and research possible solutions.","Be outside in nature","Take care of plants","Walk or travel","Nature","Responsibility","Knowledge","Curious","Thoughtful","Solve problems","Find information"],
+["Agricultural Scientist","🌱","Improve crops, soil and farming methods using science.","You enjoy plants, nature and discovering how things grow.","Learn how seeds germinate and compare growing conditions.","Take care of plants","Be outside in nature","Learn something new","Nature","Learning","Hard work","Curious","Patient","Find information","Solve problems"],
+["Software Developer","💻","Create apps, websites and computer programs that solve problems.","Your interest in technology, puzzles and logical thinking may fit.","Try a beginner coding activity or plan an app on paper.","Make things on a phone or computer","Solve puzzles","Build or make things","Learning","Creativity","Curiosity","Focused","Determined","Solve problems","Use a phone or computer well"],
+["Game Developer","🎮","Design and build games, combining stories, art and coding.","You enjoy games and creative problem-solving.","Sketch a simple game idea: its goal, rules and characters.","Play games with friends","Make things on a phone or computer","Draw, paint or colour","Creativity","Joy","Learning","Creative","Imaginative","Solve problems","Use a phone or computer well","Draw or design"],
+["Robotics Engineer","🤖","Design robots and machines that can perform useful tasks.","You like building, fixing things and solving practical problems.","Build a simple moving model using safe household materials.","Build or make things","Fix things","Solve puzzles","Curiosity","Creativity","Hard work","Curious","Focused","Fix or build things","Solve problems","Work with numbers"],
+["Mechanical Engineer","⚙️","Design and improve machines, tools and mechanical systems.","Your practical skills and interest in how things work are relevant.","Explore how a bicycle, fan or pump works.","Fix things","Build or make things","Learn something new","Creativity","Hard work","Knowledge","Curious","Determined","Fix or build things","Solve problems","Work with numbers"],
+["Civil Engineer","🏗️","Plan and build roads, bridges, buildings and public spaces.","You may enjoy combining design, maths and practical problem-solving.","Look at a bridge or building and identify what makes it stable.","Build or make things","Draw, paint or colour","Solve puzzles","Responsibility","Hard work","Creativity","Focused","Responsible","Work with numbers","Solve problems","Draw or design"],
+["Architect","📐","Design buildings and spaces that are useful, safe and attractive.","Your interest in drawing, design and building things may connect.","Draw a plan for your ideal classroom or home.","Draw, paint or colour","Decorate things","Build or make things","Creativity","Freedom","Responsibility","Creative","Imaginative","Draw or design","Work with numbers"],
+["Graphic Designer","🎨","Create visual designs for posters, books, websites and brands.","Your creativity and interest in drawing or digital creation stand out.","Design a poster for a school event.","Draw, paint or colour","Decorate things","Make things on a phone or computer","Creativity","Freedom","Joy","Creative","Imaginative","Draw or design","Use a phone or computer well"],
+["Fashion Designer","👗","Create clothing designs, patterns and collections.","You enjoy creativity, decoration and making things.","Sketch an outfit inspired by a theme or local tradition.","Draw, paint or colour","Decorate things","Build or make things","Creativity","Freedom","Confidence","Creative","Imaginative","Draw or design","Plan my time"],
+["Photographer","📷","Tell stories and capture people, places and moments through images.","Your interest in taking photos and noticing details may suit this path.","Create a five-photo story about your neighbourhood.","Take photos","Walk or travel","Be outside in nature","Creativity","Curiosity","Freedom","Thoughtful","Creative","Make videos or photos","Find information"],
+["Film Director","🎬","Guide a team to turn a story or idea into a film.","You enjoy stories, performance, creativity and organising people.","Make a short storyboard for a one-minute film.","Tell stories","Make videos or photos","Organise events or plans","Creativity","Teamwork","Confidence","Imaginative","Confident","Tell stories","Lead a team","Make videos or photos"],
+["Writer / Author","✍️","Create stories, books, articles or other written work.","Your love of reading, writing and storytelling may be a good starting point.","Write a short story inspired by something you saw today.","Read","Write","Tell stories","Creativity","Knowledge","Freedom","Thoughtful","Imaginative","Write well","Tell stories"],
+["Journalist","📰","Ask questions, check facts and report stories that matter.","Curiosity, communication and interest in truth are useful foundations.","Interview someone about a positive change in your community.","Read","Write","Talk with friends","Truth","Honesty","Courage","Curious","Confident","Write well","Find information","Speak in front of people"],
+["Lawyer","⚖️","Understand laws, explain arguments and help people seek justice.","Your interest in fairness, speaking and research may connect to law.","Discuss a school rule: what is fair, and why?","Read","Write","Talk with friends","Fairness","Equality","Justice","Honest","Confident","Write well","Speak in front of people","Find information"],
+["Civil Services Officer","🏛️","Help run public services and work on issues affecting communities.","Your sense of responsibility and interest in society may fit public service.","Learn about one local public service and how it works.","Read","Learn something new","Organise events or plans","Responsibility","Equality","Helpfulness","Responsible","Focused","Find information","Write well","Solve problems"],
+["Social Worker","🤝","Support people and communities facing difficult situations.","Your caring nature and wish to help others are relevant strengths.","Find out about a community organisation and the work it does.","Help my friends","Help younger children","Talk with friends","Kindness","Equality","Helpfulness","Caring","Thoughtful","Help others","Work in a team"],
+["Entrepreneur","🚀","Start an organisation or business to solve a problem or meet a need.","Your creativity, determination and leadership could help you explore this path.","Think of a small problem at school and design a helpful solution.","Organise events or plans","Build or make things","Make things on a phone or computer","Creativity","Freedom","Hard work","Determined","Confident","Lead a team","Plan my time","Solve problems"],
+["Chef","👩‍🍳","Prepare food, develop recipes and work in kitchens or food businesses.","Your enjoyment of cooking and creating things may connect to this career.","Plan a simple balanced meal with your family.","Cook or help in the kitchen","Help at home","Learn something new","Creativity","Family","Hard work","Patient","Creative","Cook","Plan my time"],
+["Nutritionist","🥗","Help people understand food, nutrition and healthy eating.","Your interest in health and helping people may be a good match.","Compare food groups in a balanced meal.","Cook or help in the kitchen","Read","Learn something new","Health","Caring","Knowledge","Thoughtful","Curious","Find information","Explain clearly"],
+["Sports Coach","🏅","Train players, teach skills and help teams improve.","Your interest in sports, teamwork and encouraging others is relevant.","Help a friend practise a sport skill safely.","Play cricket, kabaddi or another sport","Play games with friends","Run or cycle","Teamwork","Hard work","Respect","A team player","Determined","Play a sport","Explain clearly","Lead a team"],
+["Professional Athlete","🏃","Train and compete in a sport at a high level.","Your enjoyment of sport and willingness to practise may point towards exploring this path.","Choose one sport skill and track your practice over two weeks.","Play cricket, kabaddi or another sport","Run or cycle","Swim","Hard work","Confidence","Courage","Determined","Focused","Play a sport","Set goals","Stay calm under pressure"],
+["Sports Physiotherapist","🦵","Help athletes recover from injuries and move safely.","You may enjoy the mix of health, sport and helping people.","Learn about warm-ups, stretching and injury prevention.","Play a sport","Help my friends","Learn something new","Health","Caring","Hard work","Patient","Focused","Help others","Find information"],
+["Musician","🎵","Perform, compose or produce music for different audiences.","Your love of music and creative expression may connect to this work.","Learn a short piece of music or create a simple rhythm.","Sing","Play music","Listen to music","Creativity","Joy","Freedom","Creative","Focused","Sing or play music"],
+["Actor / Theatre Artist","🎭","Perform characters and stories on stage, screen or other platforms.","Your interest in acting, stories and making people laugh may fit.","Act out a short scene with friends.","Dance","Tell stories","Make people laugh","Creativity","Confidence","Joy","Confident","Imaginative","Dance or act","Speak in front of people","Tell stories"],
+["Event Manager","🎉","Plan and coordinate events so that everything runs smoothly.","You enjoy organising plans and working with people.","Plan a small class celebration with a simple checklist.","Organise events or plans","Talk with friends","Play games with friends","Teamwork","Responsibility","Joy","Responsible","Focused","Plan my time","Lead a team","Work in a team"],
+["Hotel Manager","🏨","Help run a hotel and make sure guests have a good experience.","Your people skills, teamwork and interest in travel may connect.","Explore the different jobs that help a hotel run.","Talk with friends","Walk or travel","Organise events or plans","Respect","Teamwork","Responsibility","Friendly","Responsible","Work in a team","Plan my time","Explain clearly"],
+["Tour Guide","🗺️","Help visitors understand places, history and culture.","Your interest in travel, stories and meeting people may suit this career.","Prepare a short guide to an interesting place near you.","Walk or travel","Tell stories","Talk with friends","Learning","Respect","Curiosity","Friendly","Confident","Speak in front of people","Find information","Tell stories"],
+["Accountant","🧮","Record and check financial information and help organisations manage money.","Your comfort with numbers, focus and responsibility may be useful.","Try keeping a simple record of a small class project budget.","Solve puzzles","Learn something new","Think quietly by myself","Honesty","Responsibility","Hard work","Focused","Responsible","Work with numbers","Solve problems"],
+["Economist","📊","Study how people, businesses and governments make choices about resources.","Your curiosity about society, numbers and problem-solving may connect.","Compare prices of everyday items and think about why they differ.","Read","Solve puzzles","Learn something new","Knowledge","Curiosity","Equality","Curious","Thoughtful","Work with numbers","Find information","Solve problems"],
+["Data Analyst","📈","Study information and patterns to help people make decisions.","You enjoy puzzles, numbers and finding information.","Make a small chart of your class's favourite games (with permission).","Solve puzzles","Make things on a phone or computer","Learn something new","Knowledge","Curiosity","Truth","Focused","Curious","Work with numbers","Find information","Use a phone or computer well"],
+["Banking Professional","🏦","Help people and organisations use banking and financial services.","Your interest in numbers, trust and responsibility may be relevant.","Learn how saving, spending and budgeting work.","Solve puzzles","Read","Learn something new","Trust","Honesty","Responsibility","Responsible","Focused","Work with numbers","Explain clearly"],
+["Police Officer","👮","Help keep people safe, respond to incidents and uphold the law.","Your interest in helping others, courage and responsibility may connect.","Learn about community safety and emergency services.","Play a sport","Help my friends","Learn something new","Safety","Courage","Responsibility","Brave","Calm","Stay calm under pressure","Work in a team"],
+["Firefighter","🚒","Respond to fires and emergencies and help protect people.","Bravery, teamwork and staying calm are important in this role.","Learn basic fire-safety rules for home and school.","Help my friends","Run or cycle","Learn something new","Safety","Courage","Teamwork","Brave","Calm","Stay calm under pressure","Work in a team"],
+["Architectural / Interior Designer","🛋️","Plan how rooms and buildings look, feel and work for people.","Your interest in drawing, decoration and practical design may fit.","Redesign a corner of your room or classroom on paper.","Decorate things","Draw, paint or colour","Build or make things","Creativity","Respect","Responsibility","Creative","Thoughtful","Draw or design","Plan my time"],
+["Librarian","📖","Help people find books and information and organise learning resources.","Your love of reading, learning and helping others may connect.","Recommend a book to someone and explain why.","Read","Think quietly by myself","Learn something new","Knowledge","Learning","Helpfulness","Thoughtful","Patient","Find information","Help others"],
+["Archaeologist","🏺","Study objects and places from the past to understand human history.","Your curiosity, patience and interest in discovery may suit this field.","Explore the history of a local place or old object.","Read","Walk or travel","Learn something new","Knowledge","Curiosity","Truth","Curious","Patient","Find information","Write well"],
+["Psychologist","🧠","Study how people think, feel and behave, and support wellbeing in suitable roles.","Your interest in people, listening and understanding may connect.","Read an age-appropriate introduction to emotions and behaviour.","Talk with friends","Think quietly by myself","Help my friends","Caring","Knowledge","Respect","A good listener","Thoughtful","Find information","Explain clearly"],
+["Paramedic","🚑","Provide urgent medical help and support people during emergencies.","Your interest in health, helping others and staying calm may be relevant.","Learn basic first-aid awareness from a trusted adult or course.","Help my friends","Learn something new","Play a sport","Health","Safety","Helpfulness","Calm","Responsible","Stay calm under pressure","Help others"],
+["Electrician","🔌","Install, maintain and repair electrical systems safely.","You enjoy fixing things and solving practical problems.","Learn about electrical safety; never experiment with live wiring.","Fix things","Build or make things","Learn something new","Safety","Hard work","Responsibility","Focused","Patient","Fix or build things","Solve problems"],
+["Carpenter","🪚","Make and repair useful objects and structures using wood and tools.","Your interest in building, fixing and hands-on work may fit.","Design a simple useful object on paper.","Build or make things","Fix things","Decorate things","Creativity","Hard work","Responsibility","Patient","Focused","Fix or build things","Draw or design"],
+["Drone Operator / Technician","🚁","Operate, maintain or develop drones for mapping, filming and other tasks.","Your interest in technology, photos and practical problem-solving may connect.","Learn what drones are used for and the safety rules around them.","Make things on a phone or computer","Take photos","Learn something new","Curiosity","Creativity","Responsibility","Curious","Focused","Use a phone or computer well","Solve problems"],
+["User Experience Designer","🧩","Make websites and apps easier and more enjoyable for people to use.","You may enjoy creativity, understanding people and solving problems.","Ask a friend to try an app and notice what is easy or confusing.","Make things on a phone or computer","Draw, paint or colour","Solve puzzles","Creativity","Helpfulness","Curiosity","Thoughtful","Creative","Draw or design","Solve problems"],
+["Community Development Worker","🌻","Work with communities to improve local opportunities and services.","Your values around equality, care and helping people may connect.","Identify one improvement students would like to see in the community.","Help my friends","Organise events or plans","Talk with friends","Equality","Helpfulness","Responsibility","Friendly","Thoughtful","Work in a team","Help others"],
+["Journal / Documentary Photographer","🌄","Use photographs and visual stories to help people understand the world.","Your interest in photography, travel and storytelling may suit this path.","Create a photo essay about something important in your area.","Take photos","Walk or travel","Tell stories","Truth","Creativity","Curiosity","Thoughtful","Curious","Make videos or photos","Find information"],
+["Fashion / Textile Maker","🧵","Create clothing, patterns, fabrics or handmade products.","Your creativity and enjoyment of making and decorating things may connect.","Try a simple paper pattern or upcycling idea with adult guidance.","Decorate things","Build or make things","Draw, paint or colour","Creativity","Hard work","Freedom","Creative","Patient","Draw or design","Finish what I start"],
+["Marine Biologist","🐬","Study life in oceans, rivers and other aquatic environments.","Your curiosity about nature and living things may connect.","Learn about one aquatic species and its habitat.","Be outside in nature","Read","Learn something new","Nature","Curiosity","Knowledge","Curious","Thoughtful","Find information","Write well"],
+["Diplomat","🌐","Represent a country and build relationships with other countries.","Your interest in people, communication, fairness and world affairs may fit.","Learn about a country and how it works with India.","Read","Talk with friends","Walk or travel","Respect","Peace","Equality","Open-minded","Friendly","Speak in front of people","Find information"],
+["Public Health Educator","🧼","Share information that helps communities protect and improve health.","Your interest in health, teaching and helping others may connect.","Create a simple, accurate poster about handwashing or nutrition.","Teach someone something","Help younger children","Read","Health","Helpfulness","Equality","Caring","Responsible","Explain clearly","Speak in front of people"],
+["Product Designer","🧰","Design everyday products that solve problems and are easy to use.","You enjoy making things, drawing and thinking of improvements.","Choose an everyday object and sketch one improvement.","Build or make things","Draw, paint or colour","Fix things","Creativity","Curiosity","Responsibility","Creative","Thoughtful","Draw or design","Solve problems"],
+["Music Teacher","🎹","Teach music skills and help learners build confidence and expression.","Your enjoyment of music and teaching may point towards this path.","Teach someone a rhythm or song you know.","Sing","Play music","Teach someone something","Learning","Joy","Helpfulness","Patient","Creative","Sing or play music","Explain clearly"],
+["Yoga / Fitness Instructor","🧘","Help people build movement, fitness and healthy routines.","Your interest in health, sport and supporting others may connect.","Explore safe stretching and movement with a qualified adult.","Run or cycle","Swim","Play a sport","Health","Caring","Hard work","Calm","Patient","Help others","Explain clearly"]
+];
+
+const selected={joy:[],strengths:[],skills:[],values:[]};
+function renderOptions(id,items,key){const el=document.getElementById(id);el.innerHTML="";items.forEach(item=>{const label=document.createElement("label");label.className="opt";label.innerHTML=`<input type="checkbox"><span>${item}</span>`;const cb=label.querySelector("input");cb.checked=selected[key].includes(item);label.classList.toggle("selected",cb.checked);cb.addEventListener("change",()=>{if(cb.checked){if(selected[key].length>=5){cb.checked=false;return;}selected[key].push(item);}else selected[key]=selected[key].filter(x=>x!==item);label.classList.toggle("selected",cb.checked);updateCounts();});el.appendChild(label);});}
+function updateCounts(){const configs=[["joyCount","joy", "selected"],["strengthCount","strengths","strengths selected"],["skillCount","skills","skills selected"],["valueCount","values","selected"]];configs.forEach(([id,k,suffix])=>{document.getElementById(id).textContent=`${selected[k].length} of 5 ${suffix}`;});document.getElementById("next1").disabled=selected.joy.length!==5;document.getElementById("next2").disabled=selected.strengths.length!==5||selected.skills.length!==5;document.getElementById("findBtn").disabled=selected.values.length!==5;}
+function showStep(n){[1,2,3].forEach(i=>document.getElementById("step"+i).classList.toggle("hidden",i!==n));document.getElementById("resultPanel").classList.add("hidden");document.querySelectorAll(".step").forEach((s,i)=>{s.classList.toggle("active",i===n-1);s.classList.toggle("done",i<n-1);});window.scrollTo({top:0,behavior:"smooth"});}
+function nextStep(n){showStep(n+1);}
+function scoreCareer(c){const tags=c.slice(3);const sets=[selected.joy,selected.strengths,selected.skills,selected.values];let hits=[0,0,0,0];sets.forEach((arr,i)=>arr.forEach(v=>{if(tags.includes(v))hits[i]++;}));return {hits,score:hits[0]*2.2+hits[1]*1.5+hits[2]*2+hits[3]*1.3};}
+function showResults(){const ranked=careers.map(c=>({c,...scoreCareer(c)})).sort((a,b)=>b.score-a.score);let chosen=ranked.slice(0,4);const box=document.getElementById("results");box.innerHTML="";const name=document.getElementById("studentName").value.trim();document.getElementById("resultTitle").textContent=name?`✨ ${name}, here are your career ideas!`:"✨ Your career ideas!";
+chosen.forEach(({c,hits},idx)=>{const matched=[];if(hits[0])matched.push("activities you enjoy");if(hits[1])matched.push("your strengths");if(hits[2])matched.push("your skills");if(hits[3])matched.push("values that matter to you");const why=matched.length?`This idea connects with ${matched.join(", ")}.`:"This is an extra idea to help you explore a different direction.";const card=document.createElement("article");card.className="career";card.innerHTML=`<div class="career-top"><div class="career-icon">${c[1]}</div><div><h3>${idx+1}. ${c[0]}</h3><small>Career idea</small></div></div><div class="career-body"><p>${c[2]}</p><div class="why"><b>Why it appeared:</b> ${why}</div><div class="try">🔎 <b>Try this:</b> ${c[3]}</div><button class="roadmap-btn" type="button" onclick="openRoadmap(${careers.indexOf(c)})">🧭 Show me my roadmap</button></div>`;box.appendChild(card);});
+document.getElementById("exploreTools").style.display="block";
+chosen.forEach(({c})=>{const card=[...box.querySelectorAll(".career")].find(x=>x.querySelector("h3").textContent.includes(c[0]));if(card){const b=document.createElement("button");b.className="tool-btn";b.textContent="⭐ Save this career";b.onclick=()=>saveCareer(c[0]);card.querySelector(".career-body").appendChild(b);}});
+renderCareerLibrary();
+document.getElementById("step1").classList.add("hidden");document.getElementById("step2").classList.add("hidden");document.getElementById("step3").classList.add("hidden");document.getElementById("resultPanel").classList.remove("hidden");document.querySelectorAll(".step").forEach((s,i)=>{s.classList.toggle("active",i===3);s.classList.toggle("done",i<3);});window.scrollTo({top:0,behavior:"smooth"});}
+
+let savedCareers=[];
+function toggleTool(id){document.getElementById(id).classList.toggle("open");if(id==="comparePanel")renderCompare();if(id==="missionPanel")renderMission();}
+function saveCareer(name){if(!savedCareers.includes(name))savedCareers.push(name);renderSaved();renderCompare();renderMission();}
+function renderSaved(){const el=document.getElementById("savedList");el.innerHTML=savedCareers.length?savedCareers.map(n=>`<span class="saved-chip">⭐ ${n} <button aria-label="Remove ${n}" onclick="removeSaved('${n.replace(/'/g,"\\'")}')">×</button></span>`).join(""):'<span class="small-muted">Save a career using the button on its card.</span>';}
+function removeSaved(n){savedCareers=savedCareers.filter(x=>x!==n);renderSaved();renderCompare();renderMission();}
+function renderCompare(){const el=document.getElementById("compareContent");if(savedCareers.length<2){el.innerHTML='<p class="small-muted">Save two or more careers to compare what they involve and what you might enjoy exploring.</p>';return;}const a=careers.find(c=>c[0]===savedCareers[0]),b=careers.find(c=>c[0]===savedCareers[1]);el.innerHTML=`<div class="compare-grid"><div><h4>${a[1]} ${a[0]}</h4><p>${a[2]}</p><b>Try this</b><p>${a[3]}</p></div><div><h4>${b[1]} ${b[0]}</h4><p>${b[2]}</p><b>Try this</b><p>${b[3]}</p></div></div><p class="small-muted">Think: Which activity sounds more interesting? Which skills would you like to practise? Both careers can be worth exploring.</p>`;}
+function missionFor(name){if(/doctor|nurse|health|therap|veterin/.test(name.toLowerCase()))return 'Create a simple health-awareness poster about handwashing, clean water or balanced food. Explain three useful facts.';if(/teacher|counsellor|social worker/.test(name.toLowerCase()))return 'Teach a younger student one small idea or listen to a friend and write down what helped you understand their point of view.';if(/engineer|architect|designer|carpenter|electrician/.test(name.toLowerCase()))return 'Sketch a solution to a small everyday problem at home or school. Label the parts and explain how it works.';if(/journal|writer|film|photograph|artist|actor/.test(name.toLowerCase()))return 'Observe something in your neighbourhood and create a short story, photo plan, poster or 5-line report about it.';if(/police|lawyer|civil|judge/.test(name.toLowerCase()))return 'Choose a simple community rule. Explain why it exists, who it protects and how fairness could be improved.';if(/wildlife|environment|agri|marine|meteor/.test(name.toLowerCase()))return 'Observe plants, animals, weather or waste around you. Record three observations and suggest one way to care for the environment.';if(/software|computer|data|game|robot/.test(name.toLowerCase()))return 'Design the rules for a simple game or flowchart. Write the steps in the correct order and test them with a friend.';if(/chef|hotel|tour|hospitality/.test(name.toLowerCase()))return 'Plan a low-cost one-day visit for a guest to your area. Include timings, directions, food and a budget.';return 'Find out what someone in this profession does. Ask three questions, then create a small poster or explain the job to a friend.';}
+function renderMission(){const el=document.getElementById("missionContent");if(!savedCareers.length){el.innerHTML='<p class="small-muted">Save a career first to see a mission.</p>';return;}el.innerHTML=savedCareers.map(n=>`<div class="mission-card"><b>${n}</b><p>${missionFor(n)}</p><span class="small-muted">After trying it, ask yourself: Did I enjoy it? What was difficult? Would I try it again?</span></div>`).join("");}
+const discoveryNames=["Forensic Scientist","Urban Planner","Speech Therapist","Meteorologist","Museum Curator","Occupational Therapist","Food Technologist","Renewable Energy Technician","Sign Language Interpreter","Wildlife Photographer","Water Resource Specialist","Accessibility Designer"];
+function renderCareerLibrary(){const el=document.getElementById("careerLibrary");if(!el)return;el.innerHTML=discoveryNames.map(n=>`<button onclick="showDiscovery('${n}')"><b>${n}</b><br><span class="small-muted">Tap to learn about this career</span></button>`).join("");}
+function showDiscovery(n){const descriptions={"Forensic Scientist":"Uses scientific methods to examine evidence and support investigations.","Urban Planner":"Helps plan safer, more useful and more liveable towns and cities.","Speech Therapist":"Supports people who have communication, speech or language difficulties.","Meteorologist":"Studies the atmosphere, weather patterns and forecasts.","Museum Curator":"Looks after collections and helps people learn from objects and history.","Occupational Therapist":"Helps people develop skills for everyday activities and greater independence.","Food Technologist":"Uses science to improve food quality, safety, storage and production.","Renewable Energy Technician":"Installs, checks or maintains systems such as solar power equipment.","Sign Language Interpreter":"Helps people communicate between sign language and spoken language.","Wildlife Photographer":"Photographs animals and habitats to tell stories and support awareness.","Water Resource Specialist":"Works on managing, protecting and studying water resources.","Accessibility Designer":"Designs products and spaces that more people can use."};alert(n+"\\n\\n"+descriptions[n]+"\\n\\nTry asking: What subjects, training and skills does this work need?");}
+function printReflection(){const fields=[['One career that surprised me','rSurprised'],['One career I want to learn more about','rExplore'],['One thing I discovered about myself','rSelf'],['One skill I want to improve','rSkill'],['One step I will take this month','rStep']];const content=fields.map(([label,id])=>`<h3>${label}</h3><p>${escapeHtml(document.getElementById(id).value||'____________________________')}</p>`).join('');const w=window.open('','_blank');w.document.write(`<html><head><title>My Career Exploration Card</title><style>body{font-family:Arial;padding:35px;max-width:750px;margin:auto;color:#24324a}h1{color:#3478e5}h3{margin-bottom:4px}p{border-bottom:1px solid #ccd4e2;padding:8px 0;min-height:20px}</style></head><body><h1>My Career Exploration Card</h1><p>Career Compass • Class 8</p>${content}<p>I am still exploring. My future is open!</p></body></html>`);w.document.close();w.print();}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+
+const roadmapPaths = {
+ healthcare:{
+  focus:"Science, Mathematics, English and clear communication; build a habit of reading accurately and helping people.",
+  after10:"A common route is Class 11–12 with Physics, Chemistry and Biology (PCB). Some allied-health and technical courses have different subject requirements; check each course.",
+  after12:"Depending on the role: MBBS (NEET-UG) for becoming a doctor; B.Sc. Nursing / approved nursing programmes; veterinary science (BVSc & AH) through the applicable admission process; or relevant allied-health diplomas/degrees. Eligibility and entrance rules vary.",
+  next:"Complete the required degree and supervised practical training, registration or licensing where required. Keep learning and build experience."
+ },
+ engineering:{
+  focus:"Mathematics and Science, especially problem-solving, plus English, computer skills and hands-on making. Keep all subjects strong.",
+  after10:"A common route is Class 11–12 with Physics, Chemistry and Mathematics (PCM). Another route is a polytechnic diploma after Class 10 in a relevant branch.",
+  after12:"For a degree, explore B.E./B.Tech in a relevant field; admissions may involve JEE Main, state-level processes such as GUJCET in Gujarat, or institute-specific criteria. Diploma holders may have lateral-entry options subject to rules.",
+  next:"Build projects, learn tools and programming relevant to the field, seek internships and develop a portfolio."
+ },
+ computing:{
+  focus:"Mathematics, logical reasoning, English and digital literacy. Practise solving small problems and making things with technology.",
+  after10:"Options include Class 11–12 with Mathematics (often PCM), or a relevant diploma / vocational IT course. Subject requirements differ by programme.",
+  after12:"Explore BCA, B.Sc. Computer Science / IT, B.Tech / B.E. Computer Science or related diplomas and degrees. Check eligibility and entrance requirements for each institution.",
+  next:"Create small projects, learn programming step by step, practise teamwork and build a portfolio."
+ },
+ law_public:{
+  focus:"Languages, Social Science, reading, writing, speaking clearly and understanding different viewpoints. Mathematics remains useful for everyday reasoning.",
+  after10:"Complete Class 11–12 in a stream that interests you. Humanities can be a helpful fit, but law and many public-service paths do not require one specific stream.",
+  after12:"For law, explore a 5-year integrated law degree (some universities use CLAT or other entrance/admission processes). Civil services generally require a recognised graduation degree first, followed by the relevant competitive examination.",
+  next:"Read widely, follow current affairs, practise writing and public speaking, and check official eligibility when you are closer to applying."
+ },
+ creative:{
+  focus:"Languages, Art, Social Science and digital skills. Practise observing, sketching, storytelling, photography, editing or creating regularly.",
+  after10:"You can choose a stream based on your interests. Also explore recognised vocational, design, media or technical diploma options where available.",
+  after12:"Explore degrees or diplomas in design, fine arts, animation, film, journalism, mass communication, architecture-related design or writing. Architecture has specific subject and qualifying-exam requirements; verify current Council of Architecture rules.",
+  next:"Build a portfolio of your work, learn tools, seek feedback and gain practical experience through projects."
+ },
+ business:{
+  focus:"Mathematics, languages, Social Science, digital literacy and communication. Practise budgeting, organising and solving everyday problems.",
+  after10:"Commerce is one possible route, especially for accounting and finance, but it is not compulsory for every business career. Science and Humanities can also lead to business-related study.",
+  after12:"Explore B.Com, BBA, economics, finance, hospitality or entrepreneurship programmes. Professional routes such as CA have their own staged eligibility and examinations.",
+  next:"Build numeracy, communication and digital skills; try small supervised projects and learn how organisations work."
+ },
+ education_social:{
+  focus:"Languages, Social Science, reading, listening, empathy and explaining ideas. Strengthen subject knowledge and communication.",
+  after10:"Complete Class 11–12 in a stream that suits the subject or area you may want to teach or work in. Keep exploring community work and volunteering safely.",
+  after12:"For teaching, a relevant graduation degree followed by the required teacher-education qualification (such as B.Ed. where applicable) and eligibility tests may be needed. Counselling, psychology and social work have their own degree and training routes.",
+  next:"Check the latest NCTE, university and state requirements for the exact role; gain supervised experience and continue professional learning."
+ },
+ environment:{
+  focus:"Science, Mathematics, Geography, languages and observation. Explore plants, animals, water, farming and local environmental issues.",
+  after10:"For many science careers, Class 11–12 with Biology and/or Mathematics is useful. Agriculture and environment-related diploma routes may also be available.",
+  after12:"Explore B.Sc. programmes in biology, zoology, botany, environmental science, agriculture, fisheries or related fields. Specialised careers may require postgraduate study.",
+  next:"Take part in nature or community projects, practise field observation and build research and data skills."
+ },
+ vocational:{
+  focus:"Mathematics, Science, languages, practical problem-solving, safety and careful use of tools. Learn by making and repairing things with guidance.",
+  after10:"Explore ITI trades, polytechnic diplomas, and recognised vocational / skill courses. Availability, duration and eligibility vary by institute and trade.",
+  after12:"Depending on the trade, progress to an advanced diploma, apprenticeship, specialised certification, employment or further technical study.",
+  next:"Choose recognised institutes, prioritise safety and supervised practice, and check apprenticeship and certification requirements."
+ },
+ sports:{
+  focus:"Physical Education, Science, Mathematics, discipline, teamwork and communication. Train safely with qualified guidance and balance studies with sport.",
+  after10:"Continue Class 11–12 in a suitable stream while pursuing structured sports training. Sports-related vocational routes may also be available.",
+  after12:"Explore sports science, physical education, coaching, physiotherapy or related programmes. Physiotherapy has specific science-subject and degree requirements.",
+  next:"Build a training record, seek qualified coaching, participate in recognised competitions and check course-specific eligibility."
+ },
+ hospitality:{
+  focus:"Languages, Mathematics, teamwork, creativity, organisation and practical problem-solving. Learn about food, travel and customer service.",
+  after10:"Complete Class 11–12 in a stream you enjoy, or explore recognised hospitality and vocational diploma options.",
+  after12:"Explore hotel management, hospitality, culinary arts, tourism, event management or related degrees and diplomas. Check institute-specific admission requirements.",
+  next:"Practise communication and teamwork, gain supervised practical experience and build relevant skills."
+ }
+};
+function pathForCareer(name){
+ const n=name.toLowerCase();
+ if(/doctor|nurse|veterinarian|nutritionist|physiotherapist|paramedic|public health/.test(n)) return "healthcare";
+ if(/engineer|architect$|robotics/.test(n)) return "engineering";
+ if(/software|game developer|data analyst|drone operator|user experience/.test(n)) return "computing";
+ if(/lawyer|civil services|diplomat|police officer/.test(n)) return "law_public";
+ if(/designer|photographer|film director|writer|journalist|musician|actor|artist|textile|product designer/.test(n)) return "creative";
+ if(/accountant|economist|banking|entrepreneur|business|event manager/.test(n)) return "business";
+ if(/teacher|counsellor|social worker|community development|librarian/.test(n)) return "education_social";
+ if(/wildlife|environmental|agricultural|marine biologist|archaeologist/.test(n)) return "environment";
+ if(/electrician|carpenter/.test(n)) return "vocational";
+ if(/athlete|sports|fitness|yoga/.test(n)) return "sports";
+ if(/chef|hotel|tour guide/.test(n)) return "hospitality";
+ return "education_social";
+}
+function openRoadmap(index){
+ const c=careers[index], path=roadmapPaths[pathForCareer(c[0])];
+ document.getElementById("roadmapTitle").textContent=`🧭 Your roadmap to ${c[0]}`;
+ document.getElementById("roadmapSubtitle").textContent="A possible journey in India — explore, learn and keep your options open.";
+ const stages=[
+  ["RIGHT NOW · CLASS 8","Start with small steps",`You do not need to decide your whole future today. ${c[3]}`,["Stay curious and ask questions.","Build steady study habits and confidence.","Talk to teachers, family members and people who do this kind of work."]],
+  ["CLASSES 9 & 10","Build your foundation",path.focus,["Study all your subjects seriously: Languages, Mathematics, Science and Social Science.","Explore projects, clubs, sports, art and vocational activities.","Notice which subjects and activities you enjoy and where you need support."]],
+  ["AFTER CLASS 10","Choose a suitable next route",path.after10,["Compare schools, streams, ITIs and diploma options available in your area.","Discuss choices with family, teachers and a school counsellor if available.","Check eligibility, fees, scholarships, travel and admission dates before deciding."]],
+  ["AFTER CLASS 12 / DIPLOMA","Take the next qualification",path.after12,["Check official admission notices and current eligibility rules.","Compare recognised institutions and course requirements.","Remember: different careers can have more than one route."]],
+  ["FURTHER AHEAD","Grow into the career",path.next,["Keep learning and gaining experience.","Build skills and a record of your work.","Your interests may change — it is okay to explore a new direction."]]
+ ];
+ document.getElementById("roadmapContent").innerHTML=stages.map((s,i)=>`<article class="roadmap-step ${i===0?'now':i===2?'after10':i===3?'after12':''}"><div class="stage">${s[0]}</div><h3>${s[1]}</h3><p>${s[2]}</p><ul>${s[3].map(x=>`<li>${x}</li>`).join("")}</ul></article>`).join("")+`<div class="roadmap-note"><b>Remember:</b> This is a general guide, not a fixed rule. Courses, subject combinations, entrance tests and eligibility can change and may differ by state and institution. Before making a decision, check the latest official information with a trusted adult or school career counsellor.</div>`;
+ document.getElementById("roadmapModal").classList.add("open");
+ document.body.style.overflow="hidden";
+}
+function closeRoadmap(){document.getElementById("roadmapModal").classList.remove("open");document.body.style.overflow="";}
+document.getElementById("roadmapModal").addEventListener("click",e=>{if(e.target.id==="roadmapModal")closeRoadmap();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeRoadmap();});
+
+function resetAll(){savedCareers=[];document.getElementById("exploreTools").style.display="none";document.querySelectorAll(".tool-panel").forEach(p=>p.classList.remove("open"));Object.keys(selected).forEach(k=>selected[k]=[]);document.getElementById("studentName").value="";renderOptions("joyOptions",joy,"joy");renderOptions("strengthOptions",strengths,"strengths");renderOptions("skillOptions",skills,"skills");renderOptions("valueOptions",values,"values");updateCounts();showStep(1);}
+renderOptions("joyOptions",joy,"joy");renderOptions("strengthOptions",strengths,"strengths");renderOptions("skillOptions",skills,"skills");renderOptions("valueOptions",values,"values");updateCounts();
+</script>
+</body></html>
